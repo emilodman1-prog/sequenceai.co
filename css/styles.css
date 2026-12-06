@@ -757,7 +757,7 @@ ul {
 .hero-media {
   position: relative;
   width: 100%;
-  height: 84.25vw;
+  height: 116vw;
   overflow: hidden;
 }
 
@@ -768,21 +768,13 @@ ul {
 
 /* Matches the photo's own backdrop, so the smaller image blends into the header. */
 .hero-image:has(> img) {
-  background: linear-gradient(to right, #e7e6e4, #d5d3d1);
+  background: linear-gradient(to right, #e5e4e2, #d9d8d6);
 }
 
+/* The picture is as wide as any window: it fills the holder, with the tower in the middle. */
 .hero-image > img {
-  top: 12%;
-  left: 50%;
-  width: auto;
-  max-width: 100%;
-  height: 76%;
-  object-fit: contain;
-  transform: translateX(-50%);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 83%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 83%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  object-fit: cover;
+  object-position: 50% 50%;
 }
 
 .hero-title {
@@ -869,13 +861,15 @@ ul {
   height: var(--h);
 }
 
-/* Product photos are 4:3 and share the page's light grey backdrop. */
+/* The tower is tall, so its pictures are upright (4:5) and share the page's light grey backdrop. */
 .story-image {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
 }
 
+/* On a phone the picture takes the full height of the track. */
 .carousel-track .story-image {
-  height: auto;
+  width: auto;
+  height: 100%;
 }
 
 .carousel-dots {
@@ -1023,8 +1017,10 @@ ul {
   }
 
   .story-frames .story-image {
-    width: 92%;
-    aspect-ratio: 4 / 3;
+    width: auto;
+    max-width: 92%;
+    height: 100%;
+    aspect-ratio: 4 / 5;
   }
 
   .story-frames .is-active {
@@ -1136,6 +1132,15 @@ ul {
   flex-direction: column;
   gap: 4px;
   min-width: 0;
+}
+
+/* A headline that runs to two lines breaks evenly, never one word alone. */
+.feature-body .t-h6 {
+  text-wrap: balance;
+}
+
+.feature-body .t-small {
+  text-wrap: pretty;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1461,13 +1466,35 @@ section[id] {
   inset: 10px 20px;
 }
 
-/* The sidebar shot fills the column, cropped to keep the menu in view. */
+/* The tower fills the column. */
 #access .access-media .ph:has(> img) {
   inset: 0;
 }
 
 #access .access-media .ph > img {
-  object-position: 40% 0;
+  object-position: 50% 55%;
+}
+
+/* On a phone the frame is square, so the whole tower stands in it. A short phone gets a lower frame, and the tower is cut. */
+#access .access-media {
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+@media (max-height: 720px) {
+  #access .access-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  #access .access-media .ph > img {
+    object-position: 50% 30%;
+  }
+}
+
+@media (min-width: 1024px) {
+  #access .access-media {
+    aspect-ratio: auto;
+  }
 }
 
 .access-body {
@@ -1766,8 +1793,8 @@ section[id] {
   position: relative;
   flex: none;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  max-height: 400px;
+  aspect-ratio: 16 / 9;
+  max-height: 440px;
   margin: 32px auto 0;
   overflow: hidden;
 }
@@ -1777,7 +1804,7 @@ section[id] {
   position: absolute;
   inset: auto 0 0 0;
   z-index: 2;
-  height: 136px;
+  height: 64px;
   background: linear-gradient(transparent 0%, transparent 30%, rgba(237, 237, 237, 0.12) 55%, rgba(237, 237, 237, 0.45) 75%, var(--bg) 100%);
   pointer-events: none;
 }
@@ -1787,9 +1814,9 @@ section[id] {
   inset: 0;
 }
 
-/* Keeps the memory chips in the band, just above the fade. */
+/* Both fronts stand inside the band, clear of the fade. */
 .join-media .ph > img {
-  object-position: 50% 57%;
+  object-position: 50% 50%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2001,7 +2028,7 @@ section[id] {
   }
 
   .join-media::after {
-    height: 200px;
+    height: 90px;
   }
 
   .roles {
@@ -2051,5 +2078,69 @@ section[id] {
 
   @view-transition {
     navigation: none;
+  }
+}
+
+/* Home: the machine --------------------------------------------------------
+   One full-width section between the story and the feature cards. */
+
+.machine {
+  border: var(--hair) solid var(--line);
+}
+
+/* Neighbours share one line. */
+.machine + .features {
+  border-top: 0;
+}
+
+.machine-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 64px 20px;
+}
+
+.machine-parts {
+  margin: 0;
+}
+
+.machine-parts img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.machine-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 16px;
+  margin: 0;
+}
+
+.machine-figures div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: var(--hair) solid var(--line);
+}
+
+.machine-figures dd {
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .machine {
+    border-inline: 0;
+  }
+
+  .machine-inner {
+    gap: 48px;
+    padding: 96px 70px;
+  }
+
+  .machine-figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
   }
 }
